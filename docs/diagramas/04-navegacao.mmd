@@ -1,0 +1,15 @@
+flowchart LR
+    V["🏠 Vitrine<br/>(tela inicial)"] --> D["Detalhe do produto"]
+    V --> CH["💬 Assistente IA"]
+    V -->|"carrinho"| L{"Logado?"}
+    D -->|"adicionar / comprar"| L
+    L -->|"não"| LG["Login / Cadastro"]
+    LG --> L
+    L -->|"sim"| CA["🛒 Carrinho"]
+    CA --> CK["Checkout"]
+    CK --> OK["✅ Pedido confirmado"]
+    OK --> V
+    V -->|"menu da conta"| MP["Meus pedidos"]
+    V -->|"menu da conta<br/>(só lojista)"| ADM["Painel do lojista"]
+    ADM --> PF["Cadastrar / editar produto"]
+    ADM --> PS["Mudar status dos pedidos"]

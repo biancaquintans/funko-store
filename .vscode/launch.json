@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Funko Store (Chrome)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome",
+            "toolArgs": ["--dart-define-from-file=chave.json"]
+        },
+        {
+            "name": "Funko Store (só IA local / modo contingência)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "chrome",
+            "toolArgs": ["--dart-define=IA_MODO=local"]
+        }
+    ]
+}

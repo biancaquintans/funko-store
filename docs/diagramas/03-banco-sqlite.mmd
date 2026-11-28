@@ -1,0 +1,60 @@
+erDiagram
+    USUARIOS ||--o{ PEDIDOS : faz
+    USUARIOS ||--o{ CARRINHO : possui
+    USUARIOS ||--o{ CHAT_MENSAGENS : conversa
+    PRODUTOS ||--o{ CARRINHO : "está em"
+    PEDIDOS ||--|{ PEDIDO_ITENS : contém
+    PRODUTOS ||--o{ PEDIDO_ITENS : "copiado em"
+
+    USUARIOS {
+        TEXT email PK
+        TEXT nome
+        TEXT senha_hash
+        INTEGER is_admin
+    }
+    PRODUTOS {
+        TEXT id PK
+        TEXT nome_produto
+        TEXT personagem
+        TEXT edicao
+        REAL preco
+        INTEGER quantidade
+        TEXT descricao
+        TEXT imagem_base64
+        TEXT imagem_url
+        TEXT imagem_arquivo
+    }
+    CARRINHO {
+        TEXT user_email PK
+        TEXT product_id PK
+        INTEGER quantidade
+    }
+    PEDIDOS {
+        TEXT id PK
+        TEXT user_email
+        TEXT user_nome
+        REAL total
+        TEXT data
+        TEXT status
+        TEXT endereco
+        TEXT pagamento
+    }
+    PEDIDO_ITENS {
+        INTEGER id PK
+        TEXT pedido_id FK
+        TEXT product_id
+        TEXT nome_produto
+        REAL preco_unitario
+        INTEGER quantidade
+    }
+    CHAT_MENSAGENS {
+        INTEGER id PK
+        TEXT user_email
+        TEXT texto
+        INTEGER is_user
+        TEXT data
+    }
+    SESSAO {
+        TEXT chave PK
+        TEXT valor
+    }

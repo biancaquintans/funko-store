@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph C1["1 · Interface e UI (Flutter)"]
+        VIT["Vitrine · carrinho · checkout<br/>pedidos · painel do lojista"]
+        CS["ChatScreen + ChatBubble<br/>ChatMessage (POO e Null Safety)"]
+    end
+    subgraph C2["2 · Persistência local"]
+        SS["StorageService"]
+        DB[("SQLite · 7 tabelas<br/>(IndexedDB no navegador)")]
+    end
+    subgraph C3["3 · Rede e API HTTP"]
+        AS["ApiService<br/>cliente http · POST JSON · parser JSON"]
+    end
+    subgraph C4["4 · IA híbrida"]
+        GEM["☁️ Google Gemini · REST v1beta<br/>PRINCIPAL"]
+        OLL["💻 Ollama · llama3.2 · localhost:11434<br/>MODO CONTINGÊNCIA"]
+    end
+
+    VIT --> SS
+    CS --> SS
+    SS --> DB
+    CS -->|"histórico + catálogo"| AS
+    AS ==>|"1º: HTTPS + x-goog-api-key"| GEM
+    AS -.->|"2º: só se a nuvem falhar"| OLL

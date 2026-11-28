@@ -1,0 +1,47 @@
+FOTOS DOS FUNKOS
+================
+
+Coloque aqui as fotos dos produtos do catálogo.
+O nome do arquivo tem que ser EXATAMENTE um destes (pode ser .png ou .jpg):
+
+  homem-aranha.png   ->  Funko Pop Homem-Aranha
+  homem-de-ferro.png   ->  Funko Pop Homem de Ferro
+  capitao-america.png   ->  Funko Pop Capitão América
+  thor.png   ->  Funko Pop Thor
+  groot.png   ->  Funko Pop Groot
+  wolverine.png   ->  Funko Pop Wolverine
+  batman.png   ->  Funko Pop Batman
+  coringa.png   ->  Funko Pop Coringa
+  mulher-maravilha.png   ->  Funko Pop Mulher-Maravilha
+  superman.png   ->  Funko Pop Superman
+  darth-vader.png   ->  Funko Pop Darth Vader
+  grogu.png   ->  Funko Pop Grogu
+  stormtrooper.png   ->  Funko Pop Stormtrooper
+  pikachu.png   ->  Funko Pop Pikachu
+  charmander.png   ->  Funko Pop Charmander
+  eevee.png   ->  Funko Pop Eevee
+  goku.png   ->  Funko Pop Goku
+  vegeta.png   ->  Funko Pop Vegeta
+  harry-potter.png   ->  Funko Pop Harry Potter
+  hermione.png   ->  Funko Pop Hermione Granger
+  naruto.png   ->  Funko Pop Naruto
+  luffy.png   ->  Funko Pop Luffy
+  eleven.png   ->  Funko Pop Eleven
+  stitch.png   ->  Funko Pop Stitch
+  cinderela.png   ->  Funko Pop Cinderela
+  ariel.png   ->  Funko Pop Ariel
+  bela.png   ->  Funko Pop Bela
+  mickey.png   ->  Funko Pop Mickey Mouse
+  malevola.png   ->  Funko Pop Malévola
+  dumbledore.png   ->  Funko Pop Alvo Dumbledore
+  rony.png   ->  Funko Pop Rony Weasley
+  snape.png   ->  Funko Pop Severo Snape
+  hagrid.png   ->  Funko Pop Rúbeo Hagrid
+  draco.png   ->  Funko Pop Draco Malfoy
+  mike.png   ->  Funko Pop Mike Wheeler
+  dustin.png   ->  Funko Pop Dustin Henderson
+  hopper.png   ->  Funko Pop Jim Hopper
+  demogorgon.png   ->  Funko Pop Demogorgon
+  vecna.png   ->  Funko Pop Vecna
+  Voldemort-harry-potter.png -> Funko Pop Voldemort Vs Harry Potter
+
