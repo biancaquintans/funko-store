@@ -7,7 +7,14 @@ um **assistente de compras com IA** em arquitetura híbrida: **Google Gemini** (
 Projeto da disciplina **Programação para Dispositivos Móveis**, do Centro Universitário UniBTA.
 **Equipe:** Bianca Quintans, João Pedro e Phelipe Souza.
 
-📄 Relatório técnico completo: [`docs/RELATORIO_FINAL.md`](docs/RELATORIO_FINAL.md)
+| | |
+|---|---|
+|  **Site publicado** | **https://biancaquintans.github.io/funko-store/** |
+|  **Relatório final** | [`docs/RELATORIO_FINAL.md`](docs/RELATORIO_FINAL.md) · [PDF](docs/Relatorio_Final_Funko_Store.pdf) |
+|  **Capturas de tela** | [`docs/img/`](docs/img/) |
+|  **Diagramas** | [`docs/diagramas/`](docs/diagramas/) |
+
+![Vitrine da Funko Store](docs/img/01-vitrine.png)
 
 ---
 
@@ -40,7 +47,7 @@ Confira com `flutter doctor`. Para este projeto basta aparecer **[✓] Flutter**
 ### 2. Baixe o projeto e instale as dependências
 
 ```bash
-git clone https://github.com/SEU-USUARIO/funko-store.git
+git clone https://github.com/biancaquintans/funko-store.git
 cd funko-store
 flutter pub get
 dart run sqflite_common_ffi_web:setup
@@ -104,16 +111,21 @@ colar um link no cadastro do produto.
 
 ---
 
-## Publicar o site (GitHub Pages)
+## Site publicado (GitHub Pages)
 
-O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) gera o site e publica a
-cada `git push` na branch `main`.
+O site está no ar em **https://biancaquintans.github.io/funko-store/**.
+
+O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) gera o site de novo a
+cada `git push` na branch `main`. Para publicar uma cópia do projeto em outra conta do GitHub:
 
 1. No GitHub, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
 2. *(Opcional)* Para o chat funcionar no site, crie o segredo **`GEMINI_API_KEY`** em
    **Settings → Secrets and variables → Actions → New repository secret**.
 3. Faça um `git push`. Em **Actions** aparece o andamento; ao terminar, o link fica
    `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+
+> No site, os dados (contas, carrinho e pedidos) ficam guardados no navegador de cada pessoa.
+> Por isso, quem abre o link pela primeira vez vê a loja com os 40 Funkos e sem pedidos.
 
 > ⚠️ Num site público, a chave fica dentro do código JavaScript gerado. Use uma chave só para a
 > demonstração, restrinja-a ao seu domínio no Google Cloud Console e apague-a depois da
@@ -144,6 +156,17 @@ lib/
 ├── theme/app_theme.dart       # paleta roxo, preto e branco
 ├── utils/                     # formatadores e auxiliar de login
 └── widgets/                   # logotipo, cards, imagem do produto, balões do chat
+```
+
+Outras pastas do repositório:
+
+```text
+assets/funkos/                 # fotos dos 40 Funkos
+web/                           # index.html, ícones, sqlite3.wasm e sqflite_sw.js
+docs/                          # relatório final (.md e .pdf), capturas e diagramas
+test/                          # testes automatizados
+.github/workflows/deploy.yml   # publicação automática no GitHub Pages
+chave.exemplo.json             # modelo do arquivo da chave (a chave real não vai ao GitHub)
 ```
 
 ---
