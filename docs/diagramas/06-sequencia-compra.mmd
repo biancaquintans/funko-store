@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor C as Cliente
+    participant UI as CheckoutScreen
+    participant SS as StorageService
+    participant DB as SQLite
+
+    C->>UI: Preenche endereço, escolhe pagamento e confirma
+    UI->>SS: finalizarPedido(usuário, endereço, pagamento)
+    SS->>DB: BEGIN TRANSACTION
+    loop Cada item do carrinho
+        SS->>DB: SELECT produto
+        alt Estoque insuficiente
+            SS->>DB: ROLLBACK (nada é gravado)
+            SS-->>UI: Exception com a mensagem
+            UI-->>C: Mostra o erro
+        else Estoque ok
+            SS->>DB: UPDATE produtos (baixa no estoque)
+        end
+    end
+    SS->>DB: INSERT pedidos + pedido_itens
+    SS->>DB: DELETE carrinho do usuário
+    SS->>DB: COMMIT
+    SS-->>UI: Pedido
+    UI-->>C: Tela "Pedido confirmado"

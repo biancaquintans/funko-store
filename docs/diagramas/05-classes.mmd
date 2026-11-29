@@ -1,0 +1,91 @@
+classDiagram
+    direction LR
+    class FunkoProduct {
+        +String id
+        +String nomeProduto
+        +String personagem
+        +String edicao
+        +double preco
+        +int quantidade
+        +String descricao
+        +String? imagemBase64
+        +String? imagemUrl
+        +String? imagemArquivo
+        +comEstoque(int) FunkoProduct
+    }
+    class UserAccount {
+        +String nome
+        +String email
+        +String senhaHash
+        +bool isAdmin
+    }
+    class CartItem {
+        +String productId
+        +int quantidade
+    }
+    class Pedido {
+        +String id
+        +String userEmail
+        +List~PedidoItem~ itens
+        +double total
+        +DateTime data
+        +String status
+        +String endereco
+        +String pagamento
+    }
+    class PedidoItem {
+        +String productId
+        +String nomeProduto
+        +double precoUnitario
+        +int quantidade
+        +subtotal() double
+    }
+    class ChatMessage {
+        +String text
+        +bool isUser
+        +DateTime timestamp
+        +bool isError
+    }
+    class DatabaseHelper {
+        +banco() Future~Database~
+        -_criarTabelas()
+    }
+    class StorageService {
+        +ValueNotifier cartCount
+        +ValueNotifier usuarioAtual
+        +prepararDadosIniciais()
+        +getProducts() List
+        +entrar(email, senha) UserAccount
+        +adicionarAoCarrinho()
+        +finalizarPedido() Pedido
+        +addChatMessage()
+    }
+    class ApiService {
+        +FonteIA? ultimaFonte
+        +String? motivoContingencia
+        +enviarMensagem(historico, catalogo) ChatMessage
+        -_enviarGemini()
+        -_enviarOllama()
+    }
+    class FonteIA {
+        <<enumeration>>
+        nuvem
+        local
+    }
+    class ChatScreen {
+        -List~ChatMessage~ _messages
+        -bool _isTyping
+        -_sendMessage()
+    }
+
+    Pedido "1" *-- "many" PedidoItem : contém
+    StorageService --> DatabaseHelper : usa
+    StorageService ..> FunkoProduct : persiste
+    StorageService ..> UserAccount : persiste
+    StorageService ..> CartItem : persiste
+    StorageService ..> Pedido : persiste
+    StorageService ..> ChatMessage : persiste
+    ApiService ..> ChatMessage : cria
+    ApiService --> FonteIA : informa
+    ChatScreen --> StorageService : usa
+    ChatScreen --> ApiService : usa

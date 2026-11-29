@@ -7,7 +7,7 @@ um **assistente de compras com IA** em arquitetura híbrida: **Google Gemini** (
 Projeto da disciplina **Programação para Dispositivos Móveis**, do Centro Universitário UniBTA.
 **Equipe:** Bianca Quintans, João Pedro e Phelipe Souza.
 
-📄 Relatório técnico completo: [`docs/RELATORIO_2_AVANCO.md`](docs/RELATORIO_2_AVANCO.md)
+📄 Relatório técnico completo: [`docs/RELATORIO_FINAL.md`](docs/RELATORIO_FINAL.md)
 
 ---
 
